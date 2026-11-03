@@ -918,7 +918,8 @@ function portalBooking(ev, cfg) {
     // Owner net = what HBS hands back to the owner:
     //   (amount actually received from the platform − cleaning cost) × 85%  (HBS keeps 15%).
     // Received: explicit "received:" line, else Airbnb/VRBO payout (price − platform fee),
-    // else Booking/Direct price (Booking pays the full amount; its commission is not deducted here).
+    // else Booking/Direct price. Booking pays the full amount and HBS pays its commission
+    // separately, so that commission is deducted here, from "received:" or from the price.
     // Cleaning = what HBS pays the cleaning company for this property (not the fee charged to the guest)
     const cleaning = cfg.cleaning || 0;
     let received;
@@ -927,6 +928,9 @@ function portalBooking(ev, cfg) {
     else if (out.pf === 'Airbnb' || out.pf === 'VRBO') {
       received = f.price - (f.fee != null ? f.fee : f.price * (PORTAL_PLATFORM_RATE[out.pf] || 0));
     } else received = f.price;
+    if (out.pf === 'Booking' && f.payout == null) {
+      received -= f.fee != null ? f.fee : received * PORTAL_PLATFORM_RATE.Booking;
+    }
     // HBS 15% is taken on what remains after the cleaning cost
     const net = (received - cleaning) * (1 - (cfg.hbs != null ? cfg.hbs : PORTAL_HBS_RATE));
     // What the guest paid in total (Booking: Total price; VRBO: "Paiement total du voyageur")
