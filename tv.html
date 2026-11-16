@@ -239,9 +239,9 @@ h1.scene-title em{color:var(--gold);font-style:italic;}
 /* ─── PROPERTY CARDS ─────────────────────────────── */
 .prop-grid{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(5,1fr);
   gap:12px;
-  width:min(1100px,92vw);
+  width:min(1200px,94vw);
   margin:0 auto;
 }
 .prop-card{
@@ -569,7 +569,7 @@ h1.scene-title em{color:var(--gold);font-style:italic;}
      SCENE 4 · SERVICES
 ═══════════════════════════════════════════ -->
 <div class="scene" id="s4" data-label="OUR SERVICES">
-  <div class="scene-bg" style="background-image:url('picts/pool1.png');"></div>
+  <div class="scene-bg" style="background-image:url('picts/tropical-oasis/1.avif');"></div>
   <div class="scene-overlay" style="background:linear-gradient(160deg,rgba(26,58,92,0.82),rgba(26,58,92,0.5));"></div>
   <div class="hbs-logo"><img src="assets/Logo.png" alt="Host By Sophie"/></div>
   <div class="scene-content">
@@ -587,10 +587,57 @@ h1.scene-title em{color:var(--gold);font-style:italic;}
 </div>
 
 <!-- ══════════════════════════════════════════
+     SCENE 4b · CONCIERGE SERVICES
+═══════════════════════════════════════════ -->
+<div class="scene" id="s4b" data-label="CONCIERGE">
+  <div class="scene-bg" style="background-image:url('picts/concierge/bbq-dinner.webp');"></div>
+  <div class="scene-overlay" style="background:linear-gradient(160deg,rgba(26,58,92,0.85),rgba(26,58,92,0.55));"></div>
+  <div class="hbs-logo"><img src="assets/Logo.png" alt="Host By Sophie"/></div>
+  <div style="position:relative;z-index:10;width:100%;padding-top:80px;">
+    <div class="act-section">
+      <div class="act-category-header">
+        <span class="act-cat-label">5-Star Concierge · Just Ask Sophie</span>
+        <div class="act-cat-title">Make Your Stay Unforgettable</div>
+      </div>
+      <div class="act-grid cols-4">
+        <div class="act-card" data-delay="200">
+          <div class="act-img" style="background-image:url('picts/concierge/private-chef.webp');"></div>
+          <div class="act-body">
+            <div class="act-name">Private Chef</div>
+            <div class="act-desc">A professional chef cooks for you at your villa — BBQ, seafood or a gourmet dinner by the pool.</div>
+          </div>
+        </div>
+        <div class="act-card" data-delay="400">
+          <div class="act-img" style="background-image:url('picts/concierge/balloon-decor.webp');"></div>
+          <div class="act-body">
+            <div class="act-name">Balloon &amp; Party Décor</div>
+            <div class="act-desc">Birthdays, anniversaries, proposals — we set up the balloons and décor before you arrive.</div>
+          </div>
+        </div>
+        <div class="act-card" data-delay="600">
+          <div class="act-img" style="background-image:url('picts/concierge/beach-picnic.webp');"></div>
+          <div class="act-body">
+            <div class="act-name">Beach Picnic Setup</div>
+            <div class="act-desc">A private cabana lunch on the sand, styled and ready for you to enjoy.</div>
+          </div>
+        </div>
+        <div class="act-card" data-delay="800">
+          <div class="act-img" style="background-image:url('picts/concierge/in-villa-massage.webp');"></div>
+          <div class="act-body">
+            <div class="act-name">In-Villa Massage</div>
+            <div class="act-desc">Relax without leaving home — a licensed therapist comes to you.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
      SCENE 5 · PROPERTIES
 ═══════════════════════════════════════════ -->
 <div class="scene" id="s5" data-label="OUR PROPERTIES">
-  <div class="scene-bg" style="background-image:url('https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6NDExNDM3MjA%3D/original/2dcb6c00-c5c4-4758-8809-3f7f8600698b.jpeg?im_w=720');"></div>
+  <div class="scene-bg" style="background-image:url('picts/lodge-1/1.avif');"></div>
   <div class="scene-overlay" style="background:linear-gradient(to bottom, rgba(10,10,20,0.75) 0%, rgba(26,58,92,0.6) 100%);"></div>
   <div class="hbs-logo"><img src="assets/Logo.png" alt="Host By Sophie"/></div>
   <div style="position:relative;z-index:10;width:100%;padding-top:80px;">
@@ -599,24 +646,29 @@ h1.scene-title em{color:var(--gold);font-style:italic;}
     </div>
     <div class="prop-grid">
       <div class="prop-card" data-delay="0">
-        <div class="prop-img" style="background-image:url('https://a0.muscache.com/im/pictures/miso/Hosting-44393363/original/74afd6be-c8ad-4a3c-862e-742ee9e21a7c.jpeg?im_w=720');"></div>
+        <div class="prop-img" style="background-image:url('picts/sweet-chalet/1.jpg');"></div>
         <div class="prop-gradient"></div>
         <div class="prop-info"><span class="prop-tag">Santa Cruz</span><div class="prop-name">Sweet Chalet<br>Pool &amp; National Park</div><div class="prop-stars">★ 4.92</div></div>
       </div>
       <div class="prop-card" data-delay="150">
+        <div class="prop-img" style="background-image:url('picts/solara-suite/1.webp');"></div>
+        <div class="prop-gradient"></div>
+        <div class="prop-info"><span class="prop-tag">Noord</span><div class="prop-name">Solara Suite<br>Studio &amp; Plunge Pool</div><div class="prop-stars">★ New</div></div>
+      </div>
+      <div class="prop-card" data-delay="300">
+        <div class="prop-img" style="background-image:url('picts/aruba-breeze/1.webp');"></div>
+        <div class="prop-gradient"></div>
+        <div class="prop-info"><span class="prop-tag">Eagle Beach</span><div class="prop-name">Aruba Breeze<br>2BR Condo · Pools &amp; Gym</div><div class="prop-stars">★ New</div></div>
+      </div>
+      <div class="prop-card" data-delay="450">
+        <div class="prop-img" style="background-image:url('picts/tropical-oasis/1.avif');"></div>
+        <div class="prop-gradient"></div>
+        <div class="prop-info"><span class="prop-tag">Paradera</span><div class="prop-name">Tropical Oasis<br>Private Pool</div><div class="prop-stars">★ New</div></div>
+      </div>
+      <div class="prop-card" data-delay="600">
         <div class="prop-img" style="background-image:url('picts/ritchi.png');"></div>
         <div class="prop-gradient"></div>
         <div class="prop-info"><span class="prop-tag">Noord</span><div class="prop-name">Modern Studio<br>Near Eagle Beach</div><div class="prop-stars">★ New</div></div>
-      </div>
-      <div class="prop-card" data-delay="300">
-        <div class="prop-img" style="background-image:url('https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6NDExNDM3MjA%3D/original/2dcb6c00-c5c4-4758-8809-3f7f8600698b.jpeg?im_w=720');"></div>
-        <div class="prop-gradient"></div>
-        <div class="prop-info"><span class="prop-tag">Paradera</span><div class="prop-name">Nature Lodge #1<br>Koeriboeri</div><div class="prop-stars">★ 4.97 · 102 reviews</div></div>
-      </div>
-      <div class="prop-card" data-delay="450">
-        <div class="prop-img" style="background-image:url('https://a0.muscache.com/im/pictures/hosting/Hosting-41146023/original/2a89e365-5b5c-4d7f-bf6e-a80dc11aad5c.jpeg?im_w=720');"></div>
-        <div class="prop-gradient"></div>
-        <div class="prop-info"><span class="prop-tag">Paradera</span><div class="prop-name">Nature Lodge #2<br>Guest Favorite ⭐</div><div class="prop-stars">★ 5.0 · 55 reviews</div></div>
       </div>
     </div>
   </div>
@@ -626,7 +678,7 @@ h1.scene-title em{color:var(--gold);font-style:italic;}
      SCENE 6 · PROPERTIES 2
 ═══════════════════════════════════════════ -->
 <div class="scene" id="s6" data-label="OUR PROPERTIES">
-  <div class="scene-bg" style="background-image:url('https://a0.muscache.com/im/pictures/hosting/Hosting-46370030/original/910a3bd0-3faf-4572-9e34-1d26311c2bb8.jpeg?im_w=720');"></div>
+  <div class="scene-bg" style="background-image:url('picts/lodge-5/1.avif');"></div>
   <div class="scene-overlay" style="background:linear-gradient(to bottom, rgba(10,10,20,0.75) 0%, rgba(26,58,92,0.6) 100%);"></div>
   <div class="hbs-logo"><img src="assets/Logo.png" alt="Host By Sophie"/></div>
   <div style="position:relative;z-index:10;width:100%;padding-top:80px;">
@@ -635,24 +687,29 @@ h1.scene-title em{color:var(--gold);font-style:italic;}
     </div>
     <div class="prop-grid">
       <div class="prop-card" data-delay="0">
+        <div class="prop-img" style="background-image:url('picts/lodge-1/1.avif');"></div>
+        <div class="prop-gradient"></div>
+        <div class="prop-info"><span class="prop-tag">Paradera</span><div class="prop-name">Nature Lodge #1<br>Koeriboeri</div><div class="prop-stars">★ 4.97 · 102 reviews</div></div>
+      </div>
+      <div class="prop-card" data-delay="150">
+        <div class="prop-img" style="background-image:url('picts/lodge-2/1.avif');"></div>
+        <div class="prop-gradient"></div>
+        <div class="prop-info"><span class="prop-tag">Paradera</span><div class="prop-name">Nature Lodge #2<br>Guest Favorite ⭐</div><div class="prop-stars">★ 5.0 · 55 reviews</div></div>
+      </div>
+      <div class="prop-card" data-delay="300">
         <div class="prop-img" style="background-image:url('picts/FLAMINGO LODGE.avif');"></div>
         <div class="prop-gradient"></div>
         <div class="prop-info"><span class="prop-tag">Paradera</span><div class="prop-name">Nature Lodge #3<br>Koeriboeri</div><div class="prop-stars">★ 4.94 · 52 reviews</div></div>
       </div>
-      <div class="prop-card" data-delay="150">
+      <div class="prop-card" data-delay="450">
         <div class="prop-img" style="background-image:url('picts/BANANAQUIT LODGE.avif');"></div>
         <div class="prop-gradient"></div>
         <div class="prop-info"><span class="prop-tag">Sero Cristal</span><div class="prop-name">Nature Lodge #4<br>Top 10% on Airbnb</div><div class="prop-stars">★ 4.95 · 43 reviews</div></div>
       </div>
-      <div class="prop-card" data-delay="300">
-        <div class="prop-img" style="background-image:url('https://a0.muscache.com/im/pictures/hosting/Hosting-46370030/original/910a3bd0-3faf-4572-9e34-1d26311c2bb8.jpeg?im_w=720');"></div>
+      <div class="prop-card" data-delay="600">
+        <div class="prop-img" style="background-image:url('picts/lodge-5/1.avif');"></div>
         <div class="prop-gradient"></div>
         <div class="prop-info"><span class="prop-tag">Sero Cristal</span><div class="prop-name">Nature Lodge #5<br>Guest Favorite ⭐</div><div class="prop-stars">★ 4.98 · 87 reviews</div></div>
-      </div>
-      <div class="prop-card" data-delay="450">
-        <div class="prop-img" style="background-image:url('https://a0.muscache.com/im/pictures/hosting/Hosting-1614532210588967996/original/ff76f34c-e455-4fb6-8ff3-f3d45f4f111d.jpeg?im_w=720');"></div>
-        <div class="prop-gradient"></div>
-        <div class="prop-info"><span class="prop-tag">Paradera</span><div class="prop-name">Tropical Oasis<br>Private Pool</div><div class="prop-stars">★ New</div></div>
       </div>
     </div>
   </div>
@@ -857,8 +914,8 @@ h1.scene-title em{color:var(--gold);font-style:italic;}
       </div>
     </div>
     <div class="quote-block">
-      <div class="quote-text">"Sophie is a great host as well as a property manager. She goes above and beyond to make each of her guests feel special."</div>
-      <div class="quote-author">⭐⭐⭐⭐⭐ &nbsp;Tina Larkin · Google Reviews</div>
+      <div class="quote-text">"Sophie was an amazing host! She was incredibly friendly, welcoming, and attentive. She truly made our stay unforgettable."</div>
+      <div class="quote-author">⭐⭐⭐⭐⭐ &nbsp;Thomas Gey · Google Reviews · 5.0 ★ (23 reviews)</div>
     </div>
   </div>
 </div>
@@ -932,6 +989,7 @@ const SCENES=[
   {id:'s2',  label:'LOGO REVEAL',             dur:4500},
   {id:'s3',  label:'WHO WE ARE',              dur:6000},
   {id:'s4',  label:'OUR SERVICES',            dur:5500},
+  {id:'s4b', label:'CONCIERGE SERVICES',      dur:6500},
   {id:'s5',  label:'PROPERTIES (1/2)',         dur:6000},
   {id:'s6',  label:'PROPERTIES (2/2)',         dur:6000},
   {id:'s7',  label:'WELLNESS & ROMANCE',       dur:5500},
