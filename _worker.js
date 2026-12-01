@@ -452,36 +452,6 @@ const CAL_PROPS = [
     seed:[] },
   { name:'ARUBA BREEZE C7', bg:'#F6D58E', fg:'#4A3604',
     seed:[] },
-  { name:'TROPICAL HOUSE', bg:'#F0997B', fg:'#4A1B0C',
-    seed:[
-      {s:'2026-02-18',e:'2026-03-11',t:'block'},
-      {s:'2026-08-17',e:'2026-08-20',n:'Telly',t:'res',pf:'VRBO'},
-      {s:'2026-12-24',e:'2026-12-31',n:'Anatoly Plaks',t:'res',pf:'VRBO'} ] },
-  { name:'LODGE #1 POOL SIDE', bg:'#9DB4C7', fg:'#1E2E3A',
-    seed:[
-      {s:'2025-12-05',e:'2025-12-19',n:'Tracey',t:'res',pf:'VRBO'},
-      {s:'2026-03-06',e:'2026-03-10',n:'Amanda',t:'res',pf:'VRBO'},
-      {s:'2026-03-24',e:'2026-04-02',n:'Len',t:'res',pf:'VRBO'},
-      {s:'2027-01-31',e:'2027-02-08',n:'Carolyn',t:'res',pf:'VRBO'} ] },
-  { name:'LODGE #2 EUCALYPTUS', bg:'#A4C2F4', fg:'#0C2E5A',
-    seed:[
-      {s:'2025-03-25',e:'2025-04-10',n:'Jean-Pierre',t:'res',pf:'VRBO'},
-      {s:'2026-01-22',e:'2026-01-28',n:'Nicole',t:'res',pf:'VRBO'} ] },
-  { name:'LODGE #3 FLAMINGO', bg:'#ED9DB4', fg:'#6B243E',
-    seed:[
-      {s:'2025-10-25',e:'2025-11-01',n:'Claudia',t:'res',pf:'VRBO'},
-      {s:'2026-03-24',e:'2026-03-26',n:'Benjamin',t:'res',pf:'VRBO'},
-      {s:'2026-04-02',e:'2026-04-09',n:'Carlos',t:'res',pf:'VRBO'} ] },
-  { name:'LODGE #4 BANANAQUIT', bg:'#C0DD97', fg:'#27500A',
-    seed:[] },
-  { name:'LODGE #5 HOOIBERG', bg:'#9CCB8C', fg:'#173404',
-    seed:[
-      {s:'2025-08-12',e:'2025-08-27',n:'Miranda',t:'res',pf:'VRBO'},
-      {s:'2025-12-15',e:'2025-12-25',n:'santiago',t:'res',pf:'VRBO'},
-      {s:'2025-12-28',e:'2025-12-31',n:'wei',t:'res',pf:'VRBO'},
-      {s:'2026-01-19',e:'2026-01-24',n:'Erin',t:'res',pf:'VRBO'},
-      {s:'2026-04-04',e:'2026-04-11',n:'Tori',t:'res',pf:'VRBO'},
-      {s:'2026-07-14',e:'2026-07-20',n:'Timothy',t:'res',pf:'VRBO'} ] },
 ];
 
 // Feed URLs come from the encrypted CAL_FEEDS secret (never committed to git).
