@@ -443,11 +443,6 @@ const CAL_PROPS = [
       {s:'2026-06-24',e:'2026-06-28',n:'Hector Bayardo',t:'res',pf:'VRBO'},
       {s:'2026-08-19',e:'2026-08-26',n:'Edlira Hysenukaj',t:'res',pf:'Booking'},
       {s:'2026-09-04',e:'2026-09-09',n:'Jeremiah',t:'res',pf:'VRBO'} ] },
-  { name:'BUBALI 13 L', bg:'#D8C6A6', fg:'#4A3A22',
-    seed:[
-      {s:'2026-03-24',e:'2026-04-06',t:'block'},
-      {s:'2026-05-26',e:'2026-05-31',t:'block'},
-      {s:'2026-06-03',e:'2026-06-16',t:'block'} ] },
   { name:'SOLARA SUITE', bg:'#7FD9E0', fg:'#04343B',
     seed:[] },
   { name:'ARUBA BREEZE C7', bg:'#F6D58E', fg:'#4A3604',
