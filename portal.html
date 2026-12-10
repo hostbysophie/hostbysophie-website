@@ -50,6 +50,7 @@
     .cal-day.past { color: #B9B6C0; }
     .cal-day.booked { background: var(--ocean); color: #fff; font-weight: 600; }
     .cal-day.blocked { background: repeating-linear-gradient(45deg, #D5DBE1, #D5DBE1 3px, #E9EDF1 3px, #E9EDF1 6px); color: #7A8794; }
+    tr.done td { opacity: .6; }
     .cal-day.today { outline: 2px solid var(--gold); outline-offset: -2px; }
     .legend { display: flex; gap: 16px; margin-top: 14px; font-size: .78rem; color: var(--ink-soft); }
     .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
@@ -114,7 +115,7 @@
           <div>
             <span class="eyebrow">Owner Portal</span>
             <h1>Hello, <span id="ownerName"></span>.</h1>
-            <p style="margin:0">Upcoming stays at <strong id="propLabel" style="color:var(--ink)"></strong> — Aruba.</p>
+            <p style="margin:0">This month &amp; upcoming stays at <strong id="propLabel" style="color:var(--ink)"></strong> — Aruba.</p>
           </div>
           <select id="propSelect" class="prop-select" style="display:none" aria-label="Property"></select>
         </div>
@@ -135,7 +136,7 @@
         <!-- Upcoming bookings + projected earnings -->
         <div class="panel">
           <div class="panel-top">
-            <h3>Upcoming bookings &amp; projected earnings</h3>
+            <h3>Bookings this month &amp; upcoming — projected earnings</h3>
             <span class="muted" id="lastSync"></span>
           </div>
           <div class="table-wrap">
@@ -275,7 +276,7 @@
     function renderBookings() {
       const tb = $('bookingsBody');
       const list = current.bookings;
-      if (!list.length) { tb.innerHTML = '<tr><td colspan="8" class="empty-row">No upcoming bookings yet.</td></tr>'; return; }
+      if (!list.length) { tb.innerHTML = '<tr><td colspan="8" class="empty-row">No bookings this month or upcoming yet.</td></tr>'; return; }
       let html = '', month = null, mTotal = 0, mNet = 0, mPaid = 0, gTotal = 0, gNet = 0, gPaid = 0, mHas = false;
       const flush = () => {
         if (month === null) return;
@@ -286,11 +287,12 @@
         const key = MONTHS[m - 1] + ' ' + y;
         if (key !== month) { flush(); month = key; mTotal = 0; mNet = 0; mPaid = 0; mHas = false; }
         if (b.total != null) { mTotal += b.total; mNet += b.net; mPaid += (b.paid || 0); gTotal += b.total; gNet += b.net; gPaid += (b.paid || 0); mHas = true; }
-        html += '<tr><td>' + fmtDate(b.s) + '</td><td class="hide-sm">' + fmtDate(b.e) + '</td><td class="num hide-sm">' + b.nights + '</td><td class="hide-sm">' + esc(b.guest || '—') +
+        const done = b.e <= todayIso();
+        html += '<tr' + (done ? ' class="done" title="Completed stay"' : '') + '><td>' + fmtDate(b.s) + '</td><td class="hide-sm">' + fmtDate(b.e) + '</td><td class="num hide-sm">' + b.nights + '</td><td class="hide-sm">' + esc(b.guest || '—') +
                 '</td><td class="hide-sm"><span class="pf">' + esc(b.pf) + '</span></td><td class="num hide-sm">' + (b.promo ? '<span class="promo">' + esc(b.promo) + '</span>' : '—') + '</td><td class="num">' + money(b.paid) + '</td><td class="num net">' + money(b.net) + '</td></tr>';
       });
       flush();
-      html += '<tr class="grand-total"><td>Total upcoming</td><td class="hide-sm"></td><td class="hide-sm"></td><td class="hide-sm"></td><td class="hide-sm"></td><td class="hide-sm"></td><td class="num">' + money(gPaid) + '</td><td class="num net">' + money(gNet) + '</td></tr>';
+      html += '<tr class="grand-total"><td>Total</td><td class="hide-sm"></td><td class="hide-sm"></td><td class="hide-sm"></td><td class="hide-sm"></td><td class="hide-sm"></td><td class="num">' + money(gPaid) + '</td><td class="num net">' + money(gNet) + '</td></tr>';
       tb.innerHTML = html;
     }
 

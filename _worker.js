@@ -845,12 +845,14 @@ async function portalHandle(request, env, url) {
     if (path === 'me' && request.method === 'GET') {
       const allowed = account.props === 'ALL' ? Object.keys(PORTAL_PROPS) : account.props;
       const data = env.HBS_CAL ? await calGetData(env, false) : { properties: [] };
-      const today = new Date().toISOString().slice(0, 10);
+      // Aruba time (UTC-4). Show this month's stays (even finished ones) + everything upcoming.
+      const today = new Date(Date.now() - 4 * 3600000).toISOString().slice(0, 10);
+      const monthStart = today.slice(0, 8) + '01';
       const properties = allowed.map(name => {
         const cfg = PORTAL_PROPS[name] || { label: name, cleaning: 0 };
         const p = (data.properties || []).find(x => x.name === name) || { events: [] };
         const bookings = (p.events || [])
-          .filter(ev => ev.t === 'res' && ev.e > today)
+          .filter(ev => ev.t === 'res' && (ev.e > today || ev.s >= monthStart))
           .sort((a, b) => (a.s < b.s ? -1 : 1))
           .map(ev => portalBooking(ev, cfg));
         // Blocked dates (owner stays, closed periods) — dates only, no details
